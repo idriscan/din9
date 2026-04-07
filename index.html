@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="tr" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Din Kültürü Çalışma Soruları</title>
+    <style>
+        :root {
+            --primary-color: #3498db;
+            --bg-color: #f4f7f6;
+            --card-bg: rgba(255, 255, 255, 0.8);
+            --text-color: #2c3e50;
+            --accent-gradient: linear-gradient(135deg, var(--primary-color), #8e44ad);
+        }
+
+        [data-theme="dark"] {
+            --bg-color: #1a1a2e;
+            --card-bg: rgba(40, 40, 70, 0.8);
+            --text-color: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            transition: all 0.3s ease;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            padding: 20px;
+            min-height: 100vh;
+        }
+
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding: 20px;
+            background: var(--card-bg);
+            backdrop-filter: blur(10px);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+        }
+
+        /* Tema ve Renk Kontrolleri */
+        .controls {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 15px;
+            justify-content: center;
+            margin-bottom: 20px;
+        }
+
+        .color-grid {
+            display: grid;
+            grid-template-columns: repeat(8, 1fr);
+            gap: 5px;
+            margin-top: 10px;
+        }
+
+        .color-dot {
+            width: 25px;
+            height: 25px;
+            border-radius: 50%;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+
+        .color-dot:hover { transform: scale(1.2); }
+
+        button {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            font-weight: bold;
+            background: var(--accent-gradient);
+            color: white;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        button:hover { transform: translateY(-2px); opacity: 0.9; }
+
+        /* Soru Kartları */
+        .question-card {
+            background: var(--card-bg);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 15px;
+            padding: 20px;
+            margin-bottom: 20px;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .question-text {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 15px;
+            display: block;
+        }
+
+        .answer-box {
+            max-height: 0;
+            overflow: hidden;
+            background: rgba(0,0,0,0.05);
+            border-radius: 10px;
+            margin-top: 10px;
+            transition: max-height 0.5s cubic-bezier(0, 1, 0, 1);
+        }
+
+        .answer-box.visible {
+            max-height: 1000px;
+            padding: 15px;
+            transition: max-height 1s ease-in;
+        }
+
+        .toggle-btn {
+            background: transparent;
+            color: var(--primary-color);
+            border: 1px solid var(--primary-color);
+            padding: 5px 15px;
+            font-size: 0.9rem;
+        }
+
+        .toggle-btn:hover {
+            background: var(--primary-color);
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <header>
+        <h1>Din Kültürü Çalışma Soruları</h1>
+        <div class="controls">
+            <button onclick="toggleDarkMode()">🌙/☀️ Temayı Değiştir</button>
+            <button onclick="toggleAll(true)">Tümünü Göster</button>
+            <button onclick="toggleAll(false)">Tümünü Gizle</button>
+        </div>
+        <div class="color-grid" id="colorGrid"></div>
+    </header>
+
+    <div id="questionsContainer">
+        <!-- Sorular buraya JS ile eklenecek -->
+    </div>
+</div>
+
+<script>
+    const questions = [
+        {
+            q: "1) İbadetlerin temel ilkelerinden olan sünnete uygunluk nedir ne demektir?",
+            a: "İbadetlerin, Hz. Muhammed'in (sav) gösterdiği şekilde, onun uygulama ve tavsiyelerine sadık kalınarak yerine getirilmesidir. Kur'an'da genel hatları belirtilen ibadetlerin detaylarını Peygamberimizden öğreniriz."
+        },
+        {
+            q: "2) Zekat ibadetinin toplumsal dayanışma ve fakirliğin önlenmesindeki rolünü açıklayınız.",
+            a: "Zekat, zengin ile fakir arasında bir sevgi ve güven köprüsü kurar. Toplumdaki gelir adaletsizliğini dengeler, ihtiyaç sahiplerinin temel ihtiyaçlarının karşılanmasını sağlayarak toplumsal huzuru artırır."
+        },
+        {
+            q: "3) İslamda Salih amel kavramının sadece namaz ve oruç gibi ibadetlerle sınırlı olmadığını bir örnekle açıklayınız.",
+            a: "Salih amel, Allah rızası gözetilerek yapılan her türlü iyi işi kapsar. Örnek: Bir öğrencinin arkadaşına ders anlatması, yoldaki bir engeli kaldırmak veya bir hayvana su vermek de birer salih ameldir."
+        },
+        {
+            q: "4) Değerler konusuna göre toplumun maddi ve manevi mirasını gelecek kuşaklara aktaran en temel yapı taşı hangisidir? Açıklayınız.",
+            a: "En temel yapı taşı **Aile**dir. Aile, bireyin ilk eğitim aldığı yerdir; inanç, ahlak, gelenek ve görenekler ilk olarak aile içinde öğrenilir ve kuşaktan kuşağa bu yolla aktarılır."
+        },
+        {
+            q: "5) Toplumsal bir değer olan adaletin toplumun huzuru üzerindeki etkisini belirtiniz.",
+            a: "Adalet, toplumdaki hak ve hukuk güvenliğini sağlar. İnsanlar kendilerini güvende hissettiklerinde aralarındaki kin ve düşmanlık azalır; bu da barış, güven ve huzur ortamını tesis eder."
+        }
+    ];
+
+    const colors = [
+        '#3498db', '#e74c3c', '#2ecc71', '#f1c40f', 
+        '#9b59b6', '#1abc9c', '#e67e22', '#34495e',
+        '#ff9ff3', '#feca57', '#ff6b6b', '#48dbfb', 
+        '#1dd1a1', '#54a0ff', '#5f27cd', '#c8d6e5'
+    ];
+
+    function init() {
+        // Renk paletini oluştur
+        const grid = document.getElementById('colorGrid');
+        colors.forEach(color => {
+            const dot = document.createElement('div');
+            dot.className = 'color-dot';
+            dot.style.backgroundColor = color;
+            dot.onclick = () => {
+                document.documentElement.style.setProperty('--primary-color', color);
+            };
+            grid.appendChild(dot);
+        });
+
+        // Soruları oluştur
+        const container = document.getElementById('questionsContainer');
+        questions.forEach((item, index) => {
+            const card = document.createElement('div');
+            card.className = 'question-card';
+            card.innerHTML = `
+                <span class="question-text">${item.q}</span>
+                <button class="toggle-btn" onclick="toggleAnswer(${index})">Cevabı Göster/Gizle</button>
+                <div class="answer-box" id="ans-${index}">${item.a}</div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    function toggleAnswer(index) {
+        const box = document.getElementById(`ans-${index}`);
+        box.classList.toggle('visible');
+    }
+
+    function toggleAll(show) {
+        const boxes = document.querySelectorAll('.answer-box');
+        boxes.forEach(box => {
+            if(show) box.classList.add('visible');
+            else box.classList.remove('visible');
+        });
+    }
+
+    function toggleDarkMode() {
+        const html = document.documentElement;
+        const current = html.getAttribute('data-theme');
+        html.setAttribute('data-theme', current === 'dark' ? 'light' : 'dark');
+    }
+
+    init();
+</script>
+
+</body>
+</html>
